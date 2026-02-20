@@ -1,0 +1,33 @@
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLyDiemTruongTieuHoc.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace QuanLyDiemTruongTieuHoc
+{
+    public class QLDTTHContext : DbContext
+    {
+        public DbSet<Lop> Lops { get; set; }
+        public DbSet<HocSinh> HocSinhs { get; set; }
+        public DbSet<MonHoc> MonHocs { get; set; }
+        public DbSet<BangDiem> BangDiems { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseSqlServer(
+                @"Server=.\SQLEXPRESS;
+                  Database=QLDTTH;
+                  Trusted_Connection=True;
+                  TrustServerCertificate=True;");
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<BangDiem>()
+                .HasKey(b => new { b.HocSinhID, b.MonHocID });
+        }
+    }
+}
