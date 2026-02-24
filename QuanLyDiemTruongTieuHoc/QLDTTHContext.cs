@@ -14,6 +14,10 @@ namespace QuanLyDiemTruongTieuHoc
         public DbSet<HocSinh> HocSinhs { get; set; }
         public DbSet<MonHoc> MonHocs { get; set; }
         public DbSet<BangDiem> BangDiems { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<TaiKhoan> TaiKhoans { get; set; }
+        public DbSet<GiaoVien> GiaoViens { get; set; }
+
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

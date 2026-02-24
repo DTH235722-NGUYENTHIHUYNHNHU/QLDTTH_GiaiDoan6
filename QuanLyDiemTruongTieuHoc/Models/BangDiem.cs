@@ -13,7 +13,6 @@ namespace QuanLyDiemTruongTieuHoc.Models
 
         public int MonHocID { get; set; }
         public MonHoc MonHoc { get; set; }
-
         public double Diem { get; set; }
     }
 }
