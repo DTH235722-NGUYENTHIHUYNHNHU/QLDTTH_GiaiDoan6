@@ -10,7 +10,9 @@ namespace QuanLyDiemTruongTieuHoc.Models
     {
         public int LopID { get; set; }
         public string TenLop { get; set; }
+        public int? GiaoVienChuNhiemID { get; set; }
+        public GiaoVien? GiaoVienChuNhiem { get; set; }
 
-        public ICollection<HocSinh> HocSinhs { get; set; }
+        public ICollection<HocSinh> HocSinhs { get; set; } = new List<HocSinh>();
     }
 }

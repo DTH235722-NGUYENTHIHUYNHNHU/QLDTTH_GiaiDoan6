@@ -30,8 +30,12 @@ namespace QuanLyDiemTruongTieuHoc
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<BangDiem>()
-                .HasKey(b => new { b.HocSinhID, b.MonHocID });
+                .HasIndex(b => new { b.HocSinhID, b.MonHocID, b.HocKy, b.NamHoc })
+                .IsUnique();
         }
+    
     }
 }

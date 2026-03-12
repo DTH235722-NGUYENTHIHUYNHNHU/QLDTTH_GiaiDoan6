@@ -12,6 +12,6 @@ namespace QuanLyDiemTruongTieuHoc.Models
         public string MaMon { get; set; }
         public string TenMon { get; set; }
 
-        public ICollection<BangDiem> BangDiems { get; set; }
+        public ICollection<BangDiem> BangDiems { get; set; } = new List<BangDiem>();
     }
 }
