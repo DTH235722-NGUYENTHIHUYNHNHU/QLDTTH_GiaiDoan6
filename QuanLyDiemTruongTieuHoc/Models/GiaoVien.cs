@@ -14,6 +14,9 @@ namespace QuanLyDiemTruongTieuHoc.Models
 
         public int MonHocID { get; set; }
         public virtual MonHoc MonHoc { get; set; } = null!;
+        public int? TaiKhoanID { get; set; } 
+        public virtual TaiKhoan TaiKhoan { get; set; } 
+
         public virtual ICollection<Lop> Lops { get; set; } = new List<Lop>();
     }
 }

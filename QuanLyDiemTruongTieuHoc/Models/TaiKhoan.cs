@@ -13,12 +13,7 @@ namespace QuanLyDiemTruongTieuHoc.Models
         public string Password { get; set; }
         public int RoleID { get; set; }
         public virtual Role Role { get; set; }
-        public int? GiaoVienID { get; set; }
-        public virtual GiaoVien GiaoVien { get; set; }
-
-        public int? HocSinhID { get; set; }
-        public virtual HocSinh HocSinh { get; set; }
-
+        
 
     }
 }

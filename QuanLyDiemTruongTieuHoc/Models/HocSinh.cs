@@ -13,11 +13,11 @@ namespace QuanLyDiemTruongTieuHoc.Models
         public string HoTen { get; set; }
         public DateTime NgaySinh { get; set; }
         public string GioiTinh { get; set; }
-
-
-        // Khóa ngoại
         public int LopID { get; set; }
         public Lop Lop { get; set; }
+        public int? TaiKhoanID { get; set; } 
+        public virtual TaiKhoan TaiKhoan { get; set; } 
+
 
         public ICollection<BangDiem> BangDiems { get; set; } = new List<BangDiem>();
     }

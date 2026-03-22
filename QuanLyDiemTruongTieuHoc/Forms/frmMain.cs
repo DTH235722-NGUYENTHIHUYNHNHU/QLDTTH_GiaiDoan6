@@ -10,11 +10,15 @@ using System.Windows.Forms;
 
 namespace QuanLyDiemTruongTieuHoc.Forms
 {
-    public partial class frmLop : Form
+    public partial class frmMain : Form
     {
-        public frmLop()
+        public string currentUser = ""; //lưu tên tài khoan đang đăng nhập
+        public string currentRole = ""; //lưu quyền
+        public frmMain()
         {
             InitializeComponent();
         }
+
+
     }
 }

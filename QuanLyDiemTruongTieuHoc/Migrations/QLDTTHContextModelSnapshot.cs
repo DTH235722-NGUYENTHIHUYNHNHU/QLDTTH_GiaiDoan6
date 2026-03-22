@@ -74,9 +74,14 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
                     b.Property<int>("MonHocID")
                         .HasColumnType("int");
 
+                    b.Property<int?>("TaiKhoanID")
+                        .HasColumnType("int");
+
                     b.HasKey("GiaoVienID");
 
                     b.HasIndex("MonHocID");
+
+                    b.HasIndex("TaiKhoanID");
 
                     b.ToTable("GiaoViens");
                 });
@@ -107,9 +112,14 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
                     b.Property<DateTime>("NgaySinh")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("TaiKhoanID")
+                        .HasColumnType("int");
+
                     b.HasKey("HocSinhID");
 
                     b.HasIndex("LopID");
+
+                    b.HasIndex("TaiKhoanID");
 
                     b.ToTable("HocSinhs");
                 });
@@ -182,12 +192,6 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TaiKhoanID"));
 
-                    b.Property<int?>("GiaoVienID")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("HocSinhID")
-                        .HasColumnType("int");
-
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -200,10 +204,6 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TaiKhoanID");
-
-                    b.HasIndex("GiaoVienID");
-
-                    b.HasIndex("HocSinhID");
 
                     b.HasIndex("RoleID");
 
@@ -237,7 +237,13 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", "TaiKhoan")
+                        .WithMany()
+                        .HasForeignKey("TaiKhoanID");
+
                     b.Navigation("MonHoc");
+
+                    b.Navigation("TaiKhoan");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocSinh", b =>
@@ -248,7 +254,13 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", "TaiKhoan")
+                        .WithMany()
+                        .HasForeignKey("TaiKhoanID");
+
                     b.Navigation("Lop");
+
+                    b.Navigation("TaiKhoan");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Lop", b =>
@@ -262,23 +274,11 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", b =>
                 {
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.GiaoVien", "GiaoVien")
-                        .WithMany()
-                        .HasForeignKey("GiaoVienID");
-
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocSinh", "HocSinh")
-                        .WithMany()
-                        .HasForeignKey("HocSinhID");
-
                     b.HasOne("QuanLyDiemTruongTieuHoc.Models.Role", "Role")
                         .WithMany("TaiKhoans")
                         .HasForeignKey("RoleID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("GiaoVien");
-
-                    b.Navigation("HocSinh");
 
                     b.Navigation("Role");
                 });
