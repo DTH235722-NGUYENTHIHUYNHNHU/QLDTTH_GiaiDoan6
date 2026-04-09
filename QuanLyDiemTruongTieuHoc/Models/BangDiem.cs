@@ -1,24 +1,41 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
 namespace QuanLyDiemTruongTieuHoc.Models
 {
     public class BangDiem
     {
-        public int BangDiemID { get; set; }
-        public int HocSinhID { get; set; }
-        public HocSinh HocSinh { get; set; }
+        [Key]
+        public int MaDiem { get; set; } // khoa chinh tu tang
 
-        public int MonHocID { get; set; }
-        public MonHoc MonHoc { get; set; }
+        [Required]
+        [StringLength(20)]
+        [ForeignKey("HocSinh")]
+        public string MaHS { get; set; }
+        public virtual HocSinh HocSinh { get; set; }
 
-        [Range(0, 10)]
-        public double Diem { get; set; }
-        public int HocKy { get; set; }
-        public int NamHoc { get; set; }
+        [Required]
+        [StringLength(10)]
+        [ForeignKey("MonHoc")]
+        public string MaMon { get; set; }
+        public virtual MonHoc MonHoc { get; set; }
+
+        [Required]
+        [ForeignKey("HocKy")]
+        public int MaHocKy { get; set; }
+        public virtual HocKy HocKy { get; set; }
+
+        public double? DiemGiuaKy { get; set; }
+        public double? DiemCuoiKy { get; set; }
+
+        [StringLength(5)]
+        public string? MucDanhGia { get; set; } // T, H, C
+
+        public string? NhanXetRieng { get; set; } // Lời phê của gvbm 
     }
 
 }

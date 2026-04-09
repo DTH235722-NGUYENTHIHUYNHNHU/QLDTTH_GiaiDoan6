@@ -24,288 +24,667 @@ namespace QuanLyDiemTruongTieuHoc.Migrations
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.BangDiem", b =>
                 {
-                    b.Property<int>("BangDiemID")
+                    b.Property<int>("MaDiem")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BangDiemID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaDiem"));
 
-                    b.Property<double>("Diem")
+                    b.Property<double?>("DiemCuoiKy")
                         .HasColumnType("float");
 
-                    b.Property<int>("HocKy")
+                    b.Property<double?>("DiemGiuaKy")
+                        .HasColumnType("float");
+
+                    b.Property<string>("MaHS")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("MaHocKy")
                         .HasColumnType("int");
 
-                    b.Property<int>("HocSinhID")
-                        .HasColumnType("int");
+                    b.Property<string>("MaMon")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
-                    b.Property<int>("MonHocID")
-                        .HasColumnType("int");
+                    b.Property<string>("MucDanhGia")
+                        .HasMaxLength(5)
+                        .HasColumnType("nvarchar(5)");
 
-                    b.Property<int>("NamHoc")
-                        .HasColumnType("int");
+                    b.Property<string>("NhanXetRieng")
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("BangDiemID");
+                    b.HasKey("MaDiem");
 
-                    b.HasIndex("MonHocID");
+                    b.HasIndex("MaHocKy");
 
-                    b.HasIndex("HocSinhID", "MonHocID", "HocKy", "NamHoc")
+                    b.HasIndex("MaMon");
+
+                    b.HasIndex("MaHS", "MaMon", "MaHocKy")
                         .IsUnique();
 
                     b.ToTable("BangDiems");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.GiaoVien", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.DanhGiaTongHop", b =>
                 {
-                    b.Property<int>("GiaoVienID")
+                    b.Property<int>("MaDG")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GiaoVienID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaDG"));
 
-                    b.Property<string>("DienThoai")
+                    b.Property<string>("KhenThuong")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("MaHS")
                         .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("MaHocKy")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NangLuc")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("NhanXetChung")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhamChat")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("TrangThaiLenLop")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("MaDG");
+
+                    b.HasIndex("MaHocKy");
+
+                    b.HasIndex("MaHS", "MaHocKy")
+                        .IsUnique();
+
+                    b.ToTable("DanhGiaTongHops");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.GiaoVien", b =>
+                {
+                    b.Property<string>("MaGV")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("ChuyenMon")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("DiaChi")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("GioiTinh")
+                        .HasColumnType("bit");
 
                     b.Property<string>("HoTen")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("MonHocID")
+                    b.Property<int?>("MaND")
                         .HasColumnType("int");
 
-                    b.Property<int?>("TaiKhoanID")
-                        .HasColumnType("int");
+                    b.Property<DateTime?>("NgaySinh")
+                        .HasColumnType("datetime2");
 
-                    b.HasKey("GiaoVienID");
+                    b.Property<string>("SDT")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
 
-                    b.HasIndex("MonHocID");
+                    b.Property<string>("TrinhDo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.HasIndex("TaiKhoanID");
+                    b.HasKey("MaGV");
+
+                    b.HasIndex("MaND");
 
                     b.ToTable("GiaoViens");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocSinh", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocKy", b =>
                 {
-                    b.Property<int>("HocSinhID")
+                    b.Property<int>("MaHocKy")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("HocSinhID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaHocKy"));
 
-                    b.Property<string>("GioiTinh")
+                    b.Property<DateTime?>("DenNgay")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MaNamHoc")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TenHocKy")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("TuNgay")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("MaHocKy");
+
+                    b.HasIndex("MaNamHoc");
+
+                    b.HasIndex("TenHocKy", "MaNamHoc")
+                        .IsUnique();
+
+                    b.ToTable("HocKys");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocSinh", b =>
+                {
+                    b.Property<string>("MaHS")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("DiaChi")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("GioiTinh")
+                        .HasColumnType("bit");
 
                     b.Property<string>("HoTen")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("LopID")
+                    b.Property<int?>("MaND")
                         .HasColumnType("int");
 
-                    b.Property<string>("MaHS")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("NgaySinh")
+                    b.Property<DateTime?>("NgaySinh")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("TaiKhoanID")
-                        .HasColumnType("int");
+                    b.Property<string>("SDTPhuHuynh")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
 
-                    b.HasKey("HocSinhID");
+                    b.Property<string>("TenPhuHuynh")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.HasIndex("LopID");
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.HasIndex("TaiKhoanID");
+                    b.HasKey("MaHS");
+
+                    b.HasIndex("MaND");
 
                     b.ToTable("HocSinhs");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Lop", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Khoi", b =>
                 {
-                    b.Property<int>("LopID")
+                    b.Property<int>("MaKhoi")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LopID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaKhoi"));
 
-                    b.Property<int?>("GiaoVienChuNhiemID")
+                    b.Property<string>("TenKhoi")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("MaKhoi");
+
+                    b.ToTable("Khois");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Lop", b =>
+                {
+                    b.Property<string>("MaLop")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("MaGVCN")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("MaKhoi")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaNamHoc")
                         .HasColumnType("int");
 
                     b.Property<string>("TenLop")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("LopID");
+                    b.HasKey("MaLop");
 
-                    b.HasIndex("GiaoVienChuNhiemID");
+                    b.HasIndex("MaGVCN");
+
+                    b.HasIndex("MaKhoi");
+
+                    b.HasIndex("MaNamHoc");
+
+                    b.HasIndex("TenLop", "MaNamHoc")
+                        .IsUnique();
 
                     b.ToTable("Lops");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.MonHoc", b =>
                 {
-                    b.Property<int>("MonHocID")
-                        .ValueGeneratedOnAdd()
+                    b.Property<string>("MaMon")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("GhiChu")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("LoaiMon")
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MonHocID"));
-
-                    b.Property<string>("MaMon")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("MaKhoi")
+                        .HasColumnType("int");
 
                     b.Property<string>("TenMon")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("MonHocID");
+                    b.HasKey("MaMon");
+
+                    b.HasIndex("MaKhoi");
 
                     b.ToTable("MonHocs");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Role", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.NamHoc", b =>
                 {
-                    b.Property<int>("RoleID")
+                    b.Property<int>("MaNamHoc")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RoleID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaNamHoc"));
 
-                    b.Property<string>("TenRole")
+                    b.Property<bool>("IsHienTai")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("TenNamHoc")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
-                    b.HasKey("RoleID");
+                    b.HasKey("MaNamHoc");
 
-                    b.ToTable("Roles");
+                    b.ToTable("NamHocs");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.NguoiDung", b =>
                 {
-                    b.Property<int>("TaiKhoanID")
+                    b.Property<int>("MaND")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TaiKhoanID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaND"));
 
-                    b.Property<string>("Password")
+                    b.Property<string>("MatKhau")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("RoleID")
+                    b.Property<DateTime?>("NgayTao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TaiKhoan")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("TrangThai")
+                        .HasColumnType("bit");
+
+                    b.HasKey("MaND");
+
+                    b.HasIndex("TaiKhoan")
+                        .IsUnique();
+
+                    b.ToTable("NguoiDungs");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.PhanCongGiangDay", b =>
+                {
+                    b.Property<int>("MaPC")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<string>("Username")
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaPC"));
+
+                    b.Property<string>("GhiChu")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("MaGV")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
-                    b.HasKey("TaiKhoanID");
+                    b.Property<int>("MaHocKy")
+                        .HasColumnType("int");
 
-                    b.HasIndex("RoleID");
+                    b.Property<string>("MaLop")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
-                    b.ToTable("TaiKhoans");
+                    b.Property<string>("MaMon")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<bool>("TrangThai")
+                        .HasColumnType("bit");
+
+                    b.HasKey("MaPC");
+
+                    b.HasIndex("MaGV");
+
+                    b.HasIndex("MaHocKy");
+
+                    b.HasIndex("MaMon");
+
+                    b.HasIndex("MaLop", "MaMon", "MaHocKy")
+                        .IsUnique();
+
+                    b.ToTable("PhanCongGiangDays");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.PhanLop", b =>
+                {
+                    b.Property<string>("MaHS")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("MaNamHoc")
+                        .HasColumnType("int");
+
+                    b.Property<string>("GhiChu")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("MaLop")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("MaHS", "MaNamHoc");
+
+                    b.HasIndex("MaLop");
+
+                    b.HasIndex("MaNamHoc");
+
+                    b.ToTable("PhanLops");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.BangDiem", b =>
                 {
                     b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocSinh", "HocSinh")
                         .WithMany("BangDiems")
-                        .HasForeignKey("HocSinhID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("MaHS")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocKy", "HocKy")
+                        .WithMany("BangDiems")
+                        .HasForeignKey("MaHocKy")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("QuanLyDiemTruongTieuHoc.Models.MonHoc", "MonHoc")
                         .WithMany("BangDiems")
-                        .HasForeignKey("MonHocID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("MaMon")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("HocKy");
 
                     b.Navigation("HocSinh");
 
                     b.Navigation("MonHoc");
                 });
 
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.DanhGiaTongHop", b =>
+                {
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocSinh", "HocSinh")
+                        .WithMany("DanhGiaTongHops")
+                        .HasForeignKey("MaHS")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocKy", "HocKy")
+                        .WithMany()
+                        .HasForeignKey("MaHocKy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("HocKy");
+
+                    b.Navigation("HocSinh");
+                });
+
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.GiaoVien", b =>
                 {
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.MonHoc", "MonHoc")
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.NguoiDung", "NguoiDung")
                         .WithMany()
-                        .HasForeignKey("MonHocID")
+                        .HasForeignKey("MaND");
+
+                    b.Navigation("NguoiDung");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocKy", b =>
+                {
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.NamHoc", "NamHoc")
+                        .WithMany("HocKys")
+                        .HasForeignKey("MaNamHoc")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", "TaiKhoan")
-                        .WithMany()
-                        .HasForeignKey("TaiKhoanID");
-
-                    b.Navigation("MonHoc");
-
-                    b.Navigation("TaiKhoan");
+                    b.Navigation("NamHoc");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocSinh", b =>
                 {
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.Lop", "Lop")
-                        .WithMany("HocSinhs")
-                        .HasForeignKey("LopID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", "TaiKhoan")
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.NguoiDung", "NguoiDung")
                         .WithMany()
-                        .HasForeignKey("TaiKhoanID");
+                        .HasForeignKey("MaND");
 
-                    b.Navigation("Lop");
-
-                    b.Navigation("TaiKhoan");
+                    b.Navigation("NguoiDung");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Lop", b =>
                 {
                     b.HasOne("QuanLyDiemTruongTieuHoc.Models.GiaoVien", "GiaoVienChuNhiem")
                         .WithMany("Lops")
-                        .HasForeignKey("GiaoVienChuNhiemID");
+                        .HasForeignKey("MaGVCN")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.Khoi", "Khoi")
+                        .WithMany("Lops")
+                        .HasForeignKey("MaKhoi")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.NamHoc", "NamHoc")
+                        .WithMany("Lops")
+                        .HasForeignKey("MaNamHoc")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("GiaoVienChuNhiem");
+
+                    b.Navigation("Khoi");
+
+                    b.Navigation("NamHoc");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.TaiKhoan", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.MonHoc", b =>
                 {
-                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.Role", "Role")
-                        .WithMany("TaiKhoans")
-                        .HasForeignKey("RoleID")
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.Khoi", "Khoi")
+                        .WithMany("MonHocs")
+                        .HasForeignKey("MaKhoi")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Role");
+                    b.Navigation("Khoi");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.PhanCongGiangDay", b =>
+                {
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.GiaoVien", "GiaoVien")
+                        .WithMany("PhanCongGiangDays")
+                        .HasForeignKey("MaGV")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocKy", "HocKy")
+                        .WithMany("PhanCongGiangDays")
+                        .HasForeignKey("MaHocKy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.Lop", "Lop")
+                        .WithMany("PhanCongGiangDays")
+                        .HasForeignKey("MaLop")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.MonHoc", "MonHoc")
+                        .WithMany("PhanCongGiangDays")
+                        .HasForeignKey("MaMon")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("GiaoVien");
+
+                    b.Navigation("HocKy");
+
+                    b.Navigation("Lop");
+
+                    b.Navigation("MonHoc");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.PhanLop", b =>
+                {
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.HocSinh", "HocSinh")
+                        .WithMany("PhanLops")
+                        .HasForeignKey("MaHS")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.Lop", "Lop")
+                        .WithMany("PhanLops")
+                        .HasForeignKey("MaLop")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTruongTieuHoc.Models.NamHoc", "NamHoc")
+                        .WithMany("PhanLops")
+                        .HasForeignKey("MaNamHoc")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("HocSinh");
+
+                    b.Navigation("Lop");
+
+                    b.Navigation("NamHoc");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.GiaoVien", b =>
                 {
                     b.Navigation("Lops");
+
+                    b.Navigation("PhanCongGiangDays");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocKy", b =>
+                {
+                    b.Navigation("BangDiems");
+
+                    b.Navigation("PhanCongGiangDays");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.HocSinh", b =>
                 {
                     b.Navigation("BangDiems");
+
+                    b.Navigation("DanhGiaTongHops");
+
+                    b.Navigation("PhanLops");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Khoi", b =>
+                {
+                    b.Navigation("Lops");
+
+                    b.Navigation("MonHocs");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Lop", b =>
                 {
-                    b.Navigation("HocSinhs");
+                    b.Navigation("PhanCongGiangDays");
+
+                    b.Navigation("PhanLops");
                 });
 
             modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.MonHoc", b =>
                 {
                     b.Navigation("BangDiems");
+
+                    b.Navigation("PhanCongGiangDays");
                 });
 
-            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.Role", b =>
+            modelBuilder.Entity("QuanLyDiemTruongTieuHoc.Models.NamHoc", b =>
                 {
-                    b.Navigation("TaiKhoans");
+                    b.Navigation("HocKys");
+
+                    b.Navigation("Lops");
+
+                    b.Navigation("PhanLops");
                 });
 #pragma warning restore 612, 618
         }
