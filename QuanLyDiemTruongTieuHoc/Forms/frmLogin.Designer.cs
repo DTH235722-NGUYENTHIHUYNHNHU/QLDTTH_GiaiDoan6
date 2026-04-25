@@ -36,6 +36,7 @@
             btnDangNhap = new Button();
             btnThoat = new Button();
             chkHienThiMatKhau = new CheckBox();
+            lblThongBao = new Label();
             SuspendLayout();
             // 
             // lblDangNhapHeThong
@@ -81,9 +82,9 @@
             // 
             txtMatKhau.Location = new Point(222, 133);
             txtMatKhau.Name = "txtMatKhau";
-            txtMatKhau.PasswordChar = '*';
             txtMatKhau.Size = new Size(259, 23);
             txtMatKhau.TabIndex = 4;
+            txtMatKhau.UseSystemPasswordChar = true;
             // 
             // btnDangNhap
             // 
@@ -115,6 +116,15 @@
             chkHienThiMatKhau.TabIndex = 7;
             chkHienThiMatKhau.Text = "Hiển thị mật khẩu";
             chkHienThiMatKhau.UseVisualStyleBackColor = true;
+            chkHienThiMatKhau.CheckedChanged += chkHienThiMatKhau_CheckedChanged;
+            // 
+            // lblThongBao
+            // 
+            lblThongBao.AutoSize = true;
+            lblThongBao.Location = new Point(222, 248);
+            lblThongBao.Name = "lblThongBao";
+            lblThongBao.Size = new Size(0, 15);
+            lblThongBao.TabIndex = 8;
             // 
             // frmLogin
             // 
@@ -123,7 +133,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
             CancelButton = btnThoat;
-            ClientSize = new Size(579, 264);
+            ClientSize = new Size(579, 277);
+            Controls.Add(lblThongBao);
             Controls.Add(chkHienThiMatKhau);
             Controls.Add(btnThoat);
             Controls.Add(btnDangNhap);
@@ -152,5 +163,6 @@
         public Button btnDangNhap;
         public Button btnThoat;
         private CheckBox chkHienThiMatKhau;
+        private Label lblThongBao;
     }
 }
